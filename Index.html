@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constructora Vértice | Ingeniería Civil, Industrial y Arquitectura</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slateDark: '#0F172A',
+            concrete: '#F8FAFC',
+            amberBuild: '#F59E0B',
+            amberDeep: '#D97706',
+            steel: '#475569',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Patrón arquitectónico sutil de plano técnico */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+  </style>
+</head>
+<body class="bg-concrete text-slateDark antialiased selection:bg-amberBuild selection:text-slateDark">
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR SUPERIOR FIJO (STICKY) CON LAS 6 OPCIONES SOLICITADAS          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-slateDark/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logotipo Corporativo -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-amberBuild flex items-center justify-center shadow-md shadow-amberBuild/20 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-slateDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-xl tracking-tight text-white block">VÉRTICE</span>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amberBuild block">Constructora</span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop (Exactamente las 6 opciones) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Navegación principal">
+          <a href="#que-resolvemos" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amberBuild hover:bg-slate-800/70 transition-colors">
+            ¿Qué resolvemos?
+          </a>
+          <a href="#quienes-somos" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amberBuild hover:bg-slate-800/70 transition-colors">
+            ¿Quiénes somos?
+          </a>
+          <a href="#proyectos" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amberBuild hover:bg-slate-800/70 transition-colors">
+            Proyectos
+          </a>
+          <a href="#mision" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amberBuild hover:bg-slate-800/70 transition-colors">
+            Misión
+          </a>
+          <a href="#vision" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amberBuild hover:bg-slate-800/70 transition-colors">
+            Visión
+          </a>
+          <a href="#contactanos" class="ml-2 px-5 py-2.5 rounded-xl text-sm font-display font-bold bg-amberBuild text-slateDark hover:bg-amberDeep hover:text-white transition-all shadow-md shadow-amberBuild/20">
+            Contáctanos
+          </a>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-amberBuild" aria-label="Abrir menú de navegación" aria-expanded="false">
+          <svg id="iconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="iconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-5 space-y-1.5">
+      <a href="#que-resolvemos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberBuild">¿Qué resolvemos?</a>
+      <a href="#quienes-somos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberBuild">¿Quiénes somos?</a>
+      <a href="#proyectos" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberBuild">Proyectos</a>
+      <a href="#mision" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberBuild">Misión</a>
+      <a href="#vision" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-amberBuild">Visión</a>
+      <a href="#contactanos" class="mobile-link block mt-2 px-4 py-3 rounded-xl text-center text-base font-display font-bold bg-amberBuild text-slateDark hover:bg-amberDeep hover:text-white">Contáctanos</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO PRINCIPAL                                                        -->
+  <!-- ===================================================================== -->
+  <section id="inicio" class="relative bg-slateDark text-white blueprint-grid overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Columna de Texto -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-amberBuild text-xs font-semibold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-amberBuild animate-pulse"></span>
+            Ingeniería Civil · Naves Industriales · Obra Llave en Mano
+          </div>
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.12] tracking-tight">
+            Construimos infraestructura sólida con <span class="text-amberBuild">precisión de ingeniería</span>.
+          </h1>
+          <p class="text-slate-300 text-lg sm:text-xl leading-relaxed max-w-2xl">
+            Ejecutamos proyectos industriales, comerciales y de urbanización con control riguroso de costos, cumplimiento estricto de cronogramas y estándares internacionales de seguridad.
+          </p>
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="#proyectos" class="px-7 py-4 rounded-xl bg-amberBuild text-slateDark font-display font-bold text-base hover:bg-amberDeep hover:text-white transition-all shadow-lg shadow-amberBuild/25">
+              Explorar Proyectos
+            </a>
+            <a href="#contactanos" class="px-7 py-4 rounded-xl bg-slate-800/90 text-white border border-slate-700 font-display font-semibold text-base hover:border-amberBuild hover:text-amberBuild transition-all">
+              Solicitar Cotización
+            </a>
+          </div>
+        </div>
+
+        <!-- Ilustración Arquitectónica SVG (Sin dependencias externas) -->
+        <div class="lg:col-span-5">
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-6 shadow-2xl relative">
+            <div class="flex items-center justify-between text-xs text-slate-400 font-mono mb-4 border-b border-slate-800 pb-3">
+              <span>PLANO ESTRUCTURAL // VRT-2026</span>
+              <span class="text-amberBuild font-semibold">ESCALA 1:100</span>
+            </div>
+            <svg viewBox="0 0 420 290" class="w-full h-auto rounded-xl bg-slate-950/70 p-3" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Retícula de plano -->
+              <g stroke="#1E293B" stroke-width="1">
+                <line x1="20" y1="40" x2="400" y2="40" />
+                <line x1="20" y1="90" x2="400" y2="90" />
+                <line x1="20" y1="140" x2="400" y2="140" />
+                <line x1="20" y1="190" x2="400" y2="190" />
+                <line x1="20" y1="240" x2="400" y2="240" />
+                <line x1="70" y1="20" x2="70" y2="260" />
+                <line x1="150" y1="20" x2="150" y2="260" />
+                <line x1="230" y1="20" x2="230" y2="260" />
+                <line x1="310" y1="20" x2="310" y2="260" />
+              </g>
+              <!-- Grúa Torre -->
+              <line x1="82" y1="36" x2="82" y2="240" stroke="#F59E0B" stroke-width="4" />
+              <line x1="45" y1="54" x2="250" y2="54" stroke="#F59E0B" stroke-width="4" />
+              <line x1="82" y1="36" x2="48" y2="54" stroke="#FBBF24" stroke-width="2" />
+              <line x1="82" y1="36" x2="210" y2="54" stroke="#FBBF24" stroke-width="2" />
+              <line x1="215" y1="54" x2="215" y2="96" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3" />
+              <rect x="203" y="96" width="24" height="14" rx="2" fill="#F59E0B" />
+              <!-- Edificio Corporativo / Nave Estructural -->
+              <rect x="130" y="120" width="135" height="120" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="2.5" />
+              <rect x="265" y="155" width="110" height="85" rx="4" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5" />
+              <!-- Ventanales y cerchas -->
+              <rect x="148" y="138" width="26" height="22" rx="2" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5" />
+              <rect x="185" y="138" width="26" height="22" rx="2" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5" />
+              <rect x="222" y="138" width="26" height="22" rx="2" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5" />
+              <rect x="148" y="172" width="26" height="22" rx="2" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5" />
+              <rect x="185" y="172" width="26" height="22" rx="2" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5" />
+              <rect x="222" y="172" width="26" height="22" rx="2" fill="#38BDF8" fill-opacity="0.25" stroke="#38BDF8" stroke-width="1.5" />
+              <!-- Techo diente de sierra industrial -->
+              <path d="M265 155 L292 135 L292 155 L320 135 L320 155 L348 135 L348 155 L375 155" stroke="#F59E0B" stroke-width="2.5" fill="none" />
+              <!-- Cimentación -->
+              <line x1="25" y1="240" x2="395" y2="240" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <!-- Tarjeta flotante de certificación -->
+            <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                <span class="text-slate-400 block">Metodología</span>
+                <span class="font-display font-bold text-white text-sm">BIM + Lean Construction</span>
+              </div>
+              <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700">
+                <span class="text-slate-400 block">Normativa</span>
+                <span class="font-display font-bold text-amberBuild text-sm">ACI · AISC · ISO 45001</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Indicadores Clave (KPIs) -->
+      <div class="mt-14 pt-10 border-t border-slate-800 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-amberBuild">+15</div>
+          <div class="text-sm text-slate-300 mt-1 font-medium">Años de trayectoria en ingeniería y obra</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">+120</div>
+          <div class="text-sm text-slate-300 mt-1 font-medium">Proyectos ejecutados y entregados</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-amberBuild">99.4%</div>
+          <div class="text-sm text-slate-300 mt-1 font-medium">Cumplimiento en fecha contractual</div>
+        </div>
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-5">
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">0</div>
+          <div class="text-sm text-slate-300 mt-1 font-medium">Accidentes incapacitantes en últimos 4 años</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 1: ¿QUÉ RESOLVEMOS?                                           -->
+  <!-- ===================================================================== -->
+  <section id="que-resolvemos" class="py-20 lg:py-24 bg-concrete">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-amberDeep font-display font-bold text-sm uppercase tracking-widest">Soluciones de Ingeniería</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slateDark mt-2">
+          ¿Qué resolvemos?
+        </h2>
+        <p class="text-steel text-lg mt-4 leading-relaxed">
+          Eliminamos los sobrecostos, retrasos de obra y riesgos estructurales mediante planificación técnica integral, ejecutando cada fase desde el movimiento de tierras hasta la puesta en marcha.
+        </p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-2 gap-8">
+        <!-- Tarjeta 1 -->
+        <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-amberBuild/60 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-slateDark text-amberBuild flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark">Naves Industriales y Centros Logísticos</h3>
+          <p class="text-steel mt-3 leading-relaxed">
+            <strong>Problema:</strong> Espacios operativos con pisos de baja resistencia, mala ventilación o alturas insuficientes para maquinaria pesada.<br />
+            <strong>Solución:</strong> Diseño y montaje de estructuras metálicas de grandes luces, losas industriales de alta planimetría y andenes de carga optimizados.
+          </p>
+        </article>
+
+        <!-- Tarjeta 2 -->
+        <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-amberBuild/60 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-slateDark text-amberBuild flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark">Proyectos Llave en Mano (EPC)</h3>
+          <p class="text-steel mt-3 leading-relaxed">
+            <strong>Problema:</strong> Descoordinación entre diseñadores, contratistas civiles e instaladores electromecánicos que dispara el presupuesto.<br />
+            <strong>Solución:</strong> Un solo contrato y un único responsable técnico desde los estudios geotécnicos y permisos hasta la entrega lista para operar.
+          </p>
+        </article>
+
+        <!-- Tarjeta 3 -->
+        <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-amberBuild/60 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-slateDark text-amberBuild flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark">Ampliación y Reforzamiento Estructural</h3>
+          <p class="text-steel mt-3 leading-relaxed">
+            <strong>Problema:</strong> Necesidad de expandir plantas activas o instalar líneas nuevas sin detener la producción diaria.<br />
+            <strong>Solución:</strong> Intervenciones por fases con aislamiento de polvo/ruido, cimentaciones especiales para maquinaria y refuerzo antisísmico.
+          </p>
+        </article>
+
+        <!-- Tarjeta 4 -->
+        <article class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-amberBuild/60 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-slateDark text-amberBuild flex items-center justify-center mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl text-slateDark">Obra Civil, Terracería y Urbanización</h3>
+          <p class="text-steel mt-3 leading-relaxed">
+            <strong>Problema:</strong> Terrenos irregulares, drenajes pluviales deficientes o pavimentos que se fracturan bajo tráfico pesado.<br />
+            <strong>Solución:</strong> Movimiento de tierras controlado en laboratorio, muros de contención, redes hidráulicas y pavimentación en concreto hidráulico.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 2: ¿QUIÉNES SOMOS?                                            -->
+  <!-- ===================================================================== -->
+  <section id="quienes-somos" class="py-20 lg:py-24 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Columna Izquierda: Historia y Enfoque -->
+        <div class="lg:col-span-6 space-y-6">
+          <span class="text-amberDeep font-display font-bold text-sm uppercase tracking-widest">Nuestra Firma</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slateDark">
+            ¿Quiénes somos?
+          </h2>
+          <p class="text-steel text-lg leading-relaxed">
+            Somos una firma de ingeniería y construcción fundada en 2011 por ingenieros civiles y arquitectos especializados en infraestructura productiva, corporativa y urbana.
+          </p>
+          <p class="text-steel leading-relaxed">
+            En <strong>Constructora Vértice</strong> combinamos la experiencia de campo con modelado digital previo a la obra. Esto nos permite detectar interferencias estructurales antes de colocar el primer metro cúbico de concreto, garantizando transparencia financiera total para nuestros clientes.
+          </p>
+
+          <div class="grid sm:grid-cols-3 gap-4 pt-3">
+            <div class="p-4 rounded-xl bg-concrete border border-slate-200">
+              <div class="font-display font-bold text-slateDark text-base">Control Técnico</div>
+              <p class="text-xs text-steel mt-1">Ensayos de calidad en concreto, suelos y soldadura certificados.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-concrete border border-slate-200">
+              <div class="font-display font-bold text-slateDark text-base">Seguridad Total</div>
+              <p class="text-xs text-steel mt-1">Supervisión HSE permanente en cada frente de trabajo.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-concrete border border-slate-200">
+              <div class="font-display font-bold text-slateDark text-base">Cero Sorpresas</div>
+              <p class="text-xs text-steel mt-1">Reportes semanales de avance físico y financiero en tiempo real.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Proceso de Trabajo en 4 Pasos -->
+        <div class="lg:col-span-6">
+          <div class="bg-slateDark text-white rounded-3xl p-8 sm:p-10 shadow-xl">
+            <h3 class="font-display font-bold text-xl text-amberBuild mb-6">Nuestro Método de Ejecución</h3>
+            <div class="space-y-6">
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-amberBuild text-slateDark font-display font-extrabold flex items-center justify-center shrink-0">1</div>
+                <div>
+                  <h4 class="font-display font-bold text-base">Ingeniería de Valor y Presupuesto Cerrado</h4>
+                  <p class="text-sm text-slate-300 mt-1">Optimizamos diseños estructurales para maximizar resistencia y reducir desperdicios de material.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-amberBuild text-slateDark font-display font-extrabold flex items-center justify-center shrink-0">2</div>
+                <div>
+                  <h4 class="font-display font-bold text-base">Planificación Ruta Crítica</h4>
+                  <p class="text-sm text-slate-300 mt-1">Programación semanal con hitos verificables y cadena de suministro asegurada con anticipación.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-amberBuild text-slateDark font-display font-extrabold flex items-center justify-center shrink-0">3</div>
+                <div>
+                  <h4 class="font-display font-bold text-base">Ejecución Supervisada en Sitio</h4>
+                  <p class="text-sm text-slate-300 mt-1">Residentes de obra dedicados con bitácora digital diaria y auditoría de seguridad industrial.</p>
+                </div>
+              </div>
+              <div class="flex gap-4">
+                <div class="w-9 h-9 rounded-full bg-amberBuild text-slateDark font-display font-extrabold flex items-center justify-center shrink-0">4</div>
+                <div>
+                  <h4 class="font-display font-bold text-base">Entrega As-Built y Garantía</h4>
+                  <p class="text-sm text-slate-300 mt-1">Entrega con planos finales actualizados, manuales de mantenimiento y garantía estructural por escrito.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 3: PROYECTOS (CON FILTROS Y MODAL DE FICHA TÉCNICA)           -->
+  <!-- ===================================================================== -->
+  <section id="proyectos" class="py-20 lg:py-24 bg-concrete">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <span class="text-amberDeep font-display font-bold text-sm uppercase tracking-widest">Portafolio de Obras</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slateDark mt-2">
+            Proyectos Ejecutados
+          </h2>
+        </div>
+
+        <!-- Botones de Filtro por Categoría -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos por categoría">
+          <button type="button" data-filter="Todos" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-display font-bold bg-slateDark text-white transition-all">
+            Todos (6)
+          </button>
+          <button type="button" data-filter="Industrial" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-display font-semibold bg-white text-slateDark border border-slate-200 hover:border-amberBuild transition-all">
+            Industrial
+          </button>
+          <button type="button" data-filter="Comercial" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-display font-semibold bg-white text-slateDark border border-slate-200 hover:border-amberBuild transition-all">
+            Comercial
+          </button>
+          <button type="button" data-filter="Infraestructura" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-display font-semibold bg-white text-slateDark border border-slate-200 hover:border-amberBuild transition-all">
+            Infraestructura
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Proyectos (Renderizado dinámicamente desde JS) -->
+      <div id="projectsGrid" class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIONES 4 Y 5: MISIÓN (#mision) Y VISIÓN (#vision)                  -->
+  <!-- ===================================================================== -->
+  <section class="py-20 lg:py-24 bg-slateDark text-white blueprint-grid">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-amberBuild font-display font-bold text-sm uppercase tracking-widest">Identidad Corporativa</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">Principios que guían cada obra</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- BLOQUE MISIÓN (#mision) -->
+        <article id="mision" class="bg-slate-900/95 border border-slate-700 rounded-3xl p-8 sm:p-10 relative overflow-hidden group hover:border-amberBuild transition-colors">
+          <div class="w-14 h-14 rounded-2xl bg-amberBuild text-slateDark flex items-center justify-center mb-6 shadow-lg shadow-amberBuild/20">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amberBuild">01 // Propósito Operativo</span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1 mb-4">Misión</h3>
+          <p class="text-slate-300 text-lg leading-relaxed">
+            Desarrollar y ejecutar proyectos de ingeniería civil, industrial y arquitectónica con excelencia técnica, seguridad integral y estricto cumplimiento de plazos y presupuestos, generando infraestructura durable que impulse la competitividad y el crecimiento de nuestros clientes.
+          </p>
+        </article>
+
+        <!-- BLOQUE VISIÓN (#vision) -->
+        <article id="vision" class="bg-slate-900/95 border border-slate-700 rounded-3xl p-8 sm:p-10 relative overflow-hidden group hover:border-amberBuild transition-colors">
+          <div class="w-14 h-14 rounded-2xl bg-slate-800 text-amberBuild border border-amberBuild/40 flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amberBuild">02 // Horizonte Estratégico</span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1 mb-4">Visión</h3>
+          <p class="text-slate-300 text-lg leading-relaxed">
+            Consolidarnos como la empresa constructora referente en la región por nuestra innovación constructiva, adopción de tecnologías sostenibles y confiabilidad operativa, siendo el aliado estratégico preferido para obras de alta complejidad técnica.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECCIÓN 6: CONTÁCTANOS (#contactanos)                                 -->
+  <!-- ===================================================================== -->
+  <section id="contactanos" class="py-20 lg:py-24 bg-concrete">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <!-- Columna Información de Contacto -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-amberDeep font-display font-bold text-sm uppercase tracking-widest">Inicia tu Obra</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slateDark">
+            Contáctanos
+          </h2>
+          <p class="text-steel text-lg leading-relaxed">
+            Cuéntanos los requerimientos técnicos de tu proyecto. Nuestro departamento de ingeniería y presupuestos te responderá en menos de 24 horas hábiles.
+          </p>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-5 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amberBuild/15 text-amberDeep flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-slateDark text-sm">Oficinas Centrales y Plantel</h3>
+                <p class="text-sm text-steel mt-0.5">Zona Industrial Panamericana, Km 28, Complejo Empresarial Vértice</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amberBuild/15 text-amberDeep flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-slateDark text-sm">Línea Directa de Ingeniería</h3>
+                <p class="text-sm text-steel mt-0.5">+503 2245-8900 · Lunes a Viernes 7:30 a.m. – 5:30 p.m.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amberBuild/15 text-amberDeep flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-slateDark text-sm">Licitaciones y Presupuestos</h3>
+                <p class="text-sm text-steel mt-0.5">proyectos@constructoravertice.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Formulario de Cotización -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-lg">
+            <h3 class="font-display font-bold text-2xl text-slateDark mb-6">Solicitar Evaluación Técnica</h3>
+
+            <form id="contactForm" class="space-y-5" novalidate>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="nombre" class="block text-sm font-semibold text-slateDark mb-1.5">Nombre completo *</label>
+                  <input type="text" id="nombre" name="nombre" required placeholder="Ing. Roberto Martínez" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amberBuild focus:border-amberBuild text-sm" />
+                </div>
+                <div>
+                  <label for="empresa" class="block text-sm font-semibold text-slateDark mb-1.5">Empresa / Organización</label>
+                  <input type="text" id="empresa" name="empresa" placeholder="Industrias del Pacífico S.A." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amberBuild focus:border-amberBuild text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="correo" class="block text-sm font-semibold text-slateDark mb-1.5">Correo electrónico *</label>
+                  <input type="email" id="correo" name="correo" required placeholder="rmartinez@empresa.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amberBuild focus:border-amberBuild text-sm" />
+                </div>
+                <div>
+                  <label for="telefono" class="block text-sm font-semibold text-slateDark mb-1.5">Teléfono de contacto *</label>
+                  <input type="tel" id="telefono" name="telefono" required placeholder="+503 7890-1234" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amberBuild focus:border-amberBuild text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="tipoProyecto" class="block text-sm font-semibold text-slateDark mb-1.5">Tipo de proyecto *</label>
+                  <select id="tipoProyecto" name="tipoProyecto" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amberBuild focus:border-amberBuild text-sm">
+                    <option value="Nave Industrial / Bodega">Nave Industrial / Bodega</option>
+                    <option value="Edificio Comercial / Corporativo">Edificio Comercial / Corporativo</option>
+                    <option value="Obra Civil / Urbanización">Obra Civil / Urbanización</option>
+                    <option value="Remodelación / Reforzamiento">Remodelación / Reforzamiento Estructural</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="area" class="block text-sm font-semibold text-slateDark mb-1.5">Área estimada (m²)</label>
+                  <input type="text" id="area" name="area" placeholder="Ej. 2,500 m²" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amberBuild focus:border-amberBuild text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="mensaje" class="block text-sm font-semibold text-slateDark mb-1.5">Detalles del proyecto *</label>
+                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Describe ubicación del terreno, alcance requerido y fecha estimada de inicio..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amberBuild focus:border-amberBuild text-sm"></textarea>
+              </div>
+
+              <div id="formError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+              <button type="submit" class="w-full py-4 px-6 rounded-xl bg-slateDark text-white font-display font-bold text-base hover:bg-amberBuild hover:text-slateDark transition-all shadow-md">
+                Enviar Solicitud de Cotización
+              </button>
+            </form>
+
+            <!-- Mensaje de Confirmación Interactivo -->
+            <div id="formSuccess" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-display font-bold text-lg">Solicitud recibida correctamente</h4>
+                  <p class="text-sm text-emerald-800 mt-0.5">Folio asignado: <span id="folioGenerado" class="font-mono font-bold"></span>. Un ingeniero proyectista te contactará hoy mismo.</p>
+                </div>
+              </div>
+              <button type="button" id="resetFormBtn" class="mt-4 text-sm font-semibold text-emerald-800 underline hover:text-emerald-950">
+                Enviar otra consulta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER CORPORATIVO                                                    -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slateDark text-slate-400 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <span class="font-display font-extrabold text-xl text-white">VÉRTICE <span class="text-amberBuild">Constructora</span></span>
+          <p class="text-sm mt-2 max-w-md">Ingeniería civil, naves industriales y proyectos llave en mano ejecutados con rigor técnico y seguridad.</p>
+        </div>
+        <div class="flex flex-wrap gap-5 text-sm font-medium">
+          <a href="#que-resolvemos" class="hover:text-amberBuild transition-colors">¿Qué resolvemos?</a>
+          <a href="#quienes-somos" class="hover:text-amberBuild transition-colors">¿Quiénes somos?</a>
+          <a href="#proyectos" class="hover:text-amberBuild transition-colors">Proyectos</a>
+          <a href="#mision" class="hover:text-amberBuild transition-colors">Misión</a>
+          <a href="#vision" class="hover:text-amberBuild transition-colors">Visión</a>
+          <a href="#contactanos" class="hover:text-amberBuild transition-colors">Contáctanos</a>
+        </div>
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+        <p>© 2026 Constructora Vértice S.A. de C.V. Todos los derechos reservados.</p>
+        <p class="font-mono text-slate-500">ISO 9001 · ISO 45001 · INGENIERÍA Y CONSTRUCCIÓN</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE FICHA TÉCNICA DE PROYECTO                                    -->
+  <!-- ===================================================================== -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fadeIn">
+      <button type="button" id="closeModalBtn" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slateDark hover:bg-slate-100" aria-label="Cerrar ficha técnica">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amberBuild/20 text-amberDeep"></span>
+      <h3 id="modalTitle" class="font-display font-extrabold text-2xl text-slateDark mt-3"></h3>
+      <p id="modalLocation" class="text-sm text-steel mt-1"></p>
+
+      <div class="grid grid-cols-3 gap-3 my-6">
+        <div class="bg-concrete p-3.5 rounded-xl border border-slate-200">
+          <span class="text-xs text-steel block">Área Total</span>
+          <span id="modalArea" class="font-display font-bold text-slateDark text-sm"></span>
+        </div>
+        <div class="bg-concrete p-3.5 rounded-xl border border-slate-200">
+          <span class="text-xs text-steel block">Plazo Ejecución</span>
+          <span id="modalDuration" class="font-display font-bold text-slateDark text-sm"></span>
+        </div>
+        <div class="bg-concrete p-3.5 rounded-xl border border-slate-200">
+          <span class="text-xs text-steel block">Año Entrega</span>
+          <span id="modalYear" class="font-display font-bold text-slateDark text-sm"></span>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-sm text-steel leading-relaxed">
+        <p id="modalDescription"></p>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <span class="font-display font-bold text-slateDark block mb-1">Especificaciones Técnicas Destacadas:</span>
+          <p id="modalSpecs"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" id="closeModalFooterBtn" class="px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slateDark hover:bg-slate-100">Cerrar</button>
+        <a href="#contactanos" id="modalQuoteBtn" class="px-5 py-2.5 rounded-xl bg-amberBuild text-slateDark text-sm font-display font-bold hover:bg-amberDeep hover:text-white transition-colors">Cotizar obra similar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA INTERACTIVA (MENÚ MÓVIL, FILTROS, MODAL Y FORMULARIO)          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Base de datos local de proyectos con ilustraciones SVG personalizadas
+    const proyectosData = [
+      {
+        id: 1,
+        titulo: 'Parque Logístico Sur — Nave A3',
+        categoria: 'Industrial',
+        ubicacion: 'San Juan Opico, La Libertad',
+        area: '8,400 m²',
+        duracion: '7 meses',
+        anio: '2026',
+        descripcion: 'Construcción llave en mano de nave logística de gran altura con 12 andenes hidráulicos, patio de maniobras en concreto reforzado y subestación eléctrica dedicada.',
+        specs: 'Estructura metálica alma llena A-572, altura libre 12.5m, losa superplana con fibra metálica (resistencia 350 kg/cm²) y sistema contra incendios NFPA.',
+        colorAccent: '#F59E0B'
+      },
+      {
+        id: 2,
+        titulo: 'Torre Corporativa Meridiano',
+        categoria: 'Comercial',
+        ubicacion: 'Antiguo Cuscatlán',
+        area: '6,200 m²',
+        duracion: '11 meses',
+        anio: '2025',
+        descripcion: 'Edificio corporativo de 6 niveles con dos sótanos de estacionamiento, fachada ventilada de alto desempeño térmico y certificación de eficiencia energética.',
+        specs: 'Cimentación profunda con pilotes perforados, marco rígido de concreto armado antisísmico y muro cortina con vidrio insulado de control solar.',
+        colorAccent: '#38BDF8'
+      },
+      {
+        id: 3,
+        titulo: 'Puente Vehicular y Acceso Industrial',
+        categoria: 'Infraestructura',
+        ubicacion: 'Quezaltepeque',
+        area: '3,100 m²',
+        duracion: '6 meses',
+        anio: '2025',
+        descripcion: 'Obra vial de acceso para transporte pesado de 45 toneladas, incluyendo puente de vigas postensadas, muros de tierra armada y drenaje pluvial de alta capacidad.',
+        specs: 'Vigas cajón postensadas de 28m de luz, pavimento rígido MR-45 de 26 cm de espesor y señalización vial reflectiva.',
+        colorAccent: '#10B981'
+      },
+      {
+        id: 4,
+        titulo: 'Planta Procesadora Alimentos del Norte',
+        categoria: 'Industrial',
+        ubicacion: 'Santa Ana',
+        area: '5,150 m²',
+        duracion: '8 meses',
+        anio: '2026',
+        descripcion: 'Planta agroindustrial grado alimenticio con cuartos fríos, pisos epóxicos sanitarios de media caña y planta de tratamiento de aguas residuales industriales.',
+        specs: 'Paneles aislantes PIR de 100mm, drenajes en acero inoxidable 304, cubierta termoacústica sin traslapes y cuartos limpios ISO Clase 8.',
+        colorAccent: '#F59E0B'
+      },
+      {
+        id: 5,
+        titulo: 'Centro Comercial Plaza Vértice',
+        categoria: 'Comercial',
+        ubicacion: 'Santa Tecla',
+        area: '4,800 m²',
+        duracion: '9 meses',
+        anio: '2024',
+        descripcion: 'Complejo comercial de dos niveles con 32 locales, plazas peatonales arboladas, cubiertas tensadas y estacionamiento para 180 vehículos.',
+        specs: 'Estructura mixta acero-concreto, iluminación LED arquitectónica automatizada y sistema de captación y reutilización de aguas lluvias.',
+        colorAccent: '#38BDF8'
+      },
+      {
+        id: 6,
+        titulo: 'Urbanización y Red Hidráulica Industrial',
+        categoria: 'Infraestructura',
+        ubicacion: 'Apopa',
+        area: '14,000 m²',
+        duracion: '5 meses',
+        anio: '2024',
+        descripcion: 'Terracería masiva, estabilización de taludes, red subterránea de media tensión, agua potable y colectores pluviales para nuevo parque empresarial.',
+        specs: 'Movimiento de 42,000 m³ de tierra compactada al 98% Proctor Modificado, cisterna de 300 m³ y vialidades internas en concreto.',
+        colorAccent: '#10B981'
+      }
+    ];
+
+    function generarSvgProyecto(accent) {
+      return `
+        <svg viewBox="0 0 360 170" class="w-full h-44 bg-slateDark rounded-t-2xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="360" height="170" fill="#0F172A"/>
+          <g stroke="#1E293B" stroke-width="1">
+            <line x1="0" y1="35" x2="360" y2="35"/>
+            <line x1="0" y1="70" x2="360" y2="70"/>
+            <line x1="0" y1="105" x2="360" y2="105"/>
+            <line x1="0" y1="140" x2="360" y2="140"/>
+            <line x1="60" y1="0" x2="60" y2="170"/>
+            <line x1="120" y1="0" x2="120" y2="170"/>
+            <line x1="180" y1="0" x2="180" y2="170"/>
+            <line x1="240" y1="0" x2="240" y2="170"/>
+            <line x1="300" y1="0" x2="300" y2="170"/>
+          </g>
+          <path d="M55 140 V65 L145 45 V140" fill="#1E293B" stroke="${accent}" stroke-width="2.5"/>
+          <rect x="145" y="75" width="150" height="65" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <rect x="72" y="78" width="22" height="16" fill="${accent}" fill-opacity="0.3" stroke="${accent}"/>
+          <rect x="104" y="78" width="22" height="16" fill="${accent}" fill-opacity="0.3" stroke="${accent}"/>
+          <rect x="72" y="104" width="22" height="16" fill="${accent}" fill-opacity="0.3" stroke="${accent}"/>
+          <rect x="104" y="104" width="22" height="16" fill="${accent}" fill-opacity="0.3" stroke="${accent}"/>
+          <line x1="165" y1="95" x2="275" y2="95" stroke="${accent}" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="165" y1="115" x2="275" y2="115" stroke="#94A3B8" stroke-width="2"/>
+          <line x1="25" y1="140" x2="335" y2="140" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // 2. Renderizar tarjetas de proyectos
+    const projectsGrid = document.getElementById('projectsGrid');
+    function renderProyectos(filtro = 'Todos') {
+      const filtrados = filtro === 'Todos'
+        ? proyectosData
+        : proyectosData.filter(p => p.categoria === filtro);
+
+      projectsGrid.innerHTML = filtrados.map(proyecto => `
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+          <div class="relative">
+            ${generarSvgProyecto(proyecto.colorAccent)}
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-display font-bold bg-slateDark/90 text-amberBuild border border-slate-700">
+              ${proyecto.categoria}
+            </span>
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-900/90 text-slate-200">
+              ${proyecto.anio}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-xl text-slateDark">${proyecto.titulo}</h3>
+              <p class="text-xs text-steel font-medium mt-1">${proyecto.ubicacion} · ${proyecto.area}</p>
+              <p class="text-sm text-steel mt-3 leading-relaxed">${proyecto.descripcion}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">Plazo: ${proyecto.duracion}</span>
+              <button type="button" onclick="abrirModalProyecto(${proyecto.id})" class="text-sm font-display font-bold text-amberDeep hover:text-slateDark transition-colors inline-flex items-center gap-1">
+                Ver ficha técnica
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Inicializar proyectos y eventos de filtro
+    renderProyectos();
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-slateDark', 'text-white');
+          b.classList.add('bg-white', 'text-slateDark', 'border', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slateDark', 'border', 'border-slate-200');
+        btn.classList.add('bg-slateDark', 'text-white');
+        renderProyectos(btn.dataset.filter);
+      });
+    });
+
+    // 3. Modal de Ficha Técnica
+    const modal = document.getElementById('projectModal');
+    window.abrirModalProyecto = function(id) {
+      const p = proyectosData.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modalCategory').textContent = p.categoria;
+      document.getElementById('modalTitle').textContent = p.titulo;
+      document.getElementById('modalLocation').textContent = p.ubicacion;
+      document.getElementById('modalArea').textContent = p.area;
+      document.getElementById('modalDuration').textContent = p.duracion;
+      document.getElementById('modalYear').textContent = p.anio;
+      document.getElementById('modalDescription').textContent = p.descripcion;
+      document.getElementById('modalSpecs').textContent = p.specs;
+      modal.classList.remove('hidden');
+    };
+
+    function cerrarModal() {
+      modal.classList.add('hidden');
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', cerrarModal);
+    document.getElementById('closeModalFooterBtn').addEventListener('click', cerrarModal);
+    document.getElementById('modalQuoteBtn').addEventListener('click', cerrarModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) cerrarModal();
+    });
+
+    // 4. Menú Móvil Responsivo
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const iconOpen = document.getElementById('iconOpen');
+    const iconClose = document.getElementById('iconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 5. Formulario de Contacto con Validación y Folio
+    const contactForm = document.getElementById('contactForm');
+    const formError = document.getElementById('formError');
+    const formSuccess = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formError.classList.add('hidden');
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      if (!nombre || !correo || !telefono || !mensaje) {
+        formError.textContent = 'Por favor completa todos los campos obligatorios marcados con (*).';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      if (!correo.includes('@') || !correo.includes('.')) {
+        formError.textContent = 'Por favor ingresa un correo electrónico válido.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const folio = 'VRT-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('folioGenerado').textContent = folio;
+      contactForm.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    document.getElementById('resetFormBtn').addEventListener('click', () => {
+      contactForm.reset();
+      formSuccess.classList.add('hidden');
+      contactForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
