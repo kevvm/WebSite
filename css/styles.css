@@ -67,6 +67,11 @@ a {
   margin-inline: auto;
 }
 
+/* AngularJS: oculta {{ }} hasta que Angular termine de cargar */
+[ng-cloak] {
+  display: none !important;
+}
+
 /* ---------- Navbar ---------- */
 
 .nav {

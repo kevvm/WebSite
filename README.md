@@ -25,7 +25,11 @@ Sitio web de **OM Diversos SV**, empresa salvadoreña del sector de la construcc
 
 ## Tecnologías
 
-HTML, CSS y JavaScript puros, sin frameworks ni proceso de compilación.
+- HTML y CSS puros.
+- [AngularJS 1.8.3](https://angularjs.org/) (cargado desde CDN): genera la lista de servicios, valida el formulario de contacto y muestra el año del pie de página.
+- JavaScript para el navbar y el menú móvil.
+
+No necesita proceso de compilación.
 
 ## Estructura
 
@@ -35,7 +39,8 @@ WebSite/
 ├── css/
 │   └── styles.css      # Estilos
 ├── js/
-│   └── main.js         # Navbar, animaciones y formulario
+│   ├── app.js          # Aplicación AngularJS (servicios, formulario, animaciones)
+│   └── main.js         # Navbar y menú móvil
 └── img/
     ├── logo.webp               # Logo de OM Diversos
     ├── hero-ingenieria.webp    # Imagen de inicio
@@ -58,7 +63,7 @@ El sitio está publicado en [Render](https://render.com) desde la rama `main` de
 
 ## Formulario de contacto
 
-El formulario valida los datos, pero para recibir los mensajes por correo hay que conectarlo a un servicio como [Formspree](https://formspree.io): coloca la URL en el atributo `data-endpoint` del formulario en `index.html`.
+El formulario valida los datos, pero para recibir los mensajes por correo hay que conectarlo a un servicio como [Formspree](https://formspree.io): coloca la URL en `vm.endpoint` dentro de `js/app.js`.
 
 ## Contacto
 

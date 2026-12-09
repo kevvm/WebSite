@@ -12,8 +12,12 @@
 
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add("js")</script>
+
+  <!-- AngularJS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="js/app.js"></script>
 </head>
-<body>
+<body ng-app="omApp" ng-controller="MainController as vm" ng-strict-di>
 
   <!-- ========== Navbar ========== -->
   <header class="nav" id="nav">
@@ -83,26 +87,12 @@
         <p class="section__label reveal">Servicios</p>
         <h2 class="section__title reveal">Nuestros servicios</h2>
 
-        <div class="services">
-          <article class="service reveal">
-            <p class="service__num">01</p>
-            <h3 class="service__title">Construcción</h3>
-            <p>Desde la planificación inicial hasta la entrega final, gestionamos todo el proceso de construcción con atención al detalle.</p>
-          </article>
-          <article class="service reveal">
-            <p class="service__num">02</p>
-            <h3 class="service__title">Electricidad</h3>
-            <p>Diseño, instalación y mantenimiento de sistemas eléctricos seguros y eficientes.</p>
-          </article>
-          <article class="service reveal">
-            <p class="service__num">03</p>
-            <h3 class="service__title">Mecánica</h3>
-            <p>Soluciones y mantenimiento para sistemas de HVAC.</p>
-          </article>
-          <article class="service reveal">
-            <p class="service__num">04</p>
-            <h3 class="service__title">Logística</h3>
-            <p>Nos encargamos de importar equipo especializado desde el extranjero para satisfacer las necesidades únicas de cada proyecto.</p>
+        <!-- Los servicios se generan con AngularJS desde js/app.js (vm.services) -->
+        <div class="services" ng-cloak>
+          <article class="service reveal" ng-repeat="service in vm.services track by $index">
+            <p class="service__num">{{ ($index + 1) < 10 ? '0' + ($index + 1) : ($index + 1) }}</p>
+            <h3 class="service__title">{{ service.title }}</h3>
+            <p>{{ service.text }}</p>
           </article>
         </div>
       </div>
@@ -132,26 +122,30 @@
           </p>
         </div>
 
-        <!-- Para que el formulario envíe correos de verdad, coloca aquí la URL de un servicio
-             como Formspree (https://formspree.io), p. ej. data-endpoint="https://formspree.io/f/xxxx" -->
-        <form class="form reveal" id="contactForm" novalidate data-endpoint="">
-          <div class="field">
-            <input type="text" id="nombre" name="nombre" placeholder=" " autocomplete="name" required>
+        <!-- Formulario validado con AngularJS. Para recibir correos, configura vm.endpoint en js/app.js -->
+        <form class="form reveal" name="contactForm" novalidate ng-submit="vm.send(contactForm)">
+          <div class="field" ng-class="{ 'is-invalid': vm.showError(contactForm, contactForm.nombre) }">
+            <input type="text" id="nombre" name="nombre" placeholder=" " autocomplete="name"
+                   ng-model="vm.form.nombre" ng-trim="true" required>
             <label for="nombre">Nombre completo</label>
-            <span class="field__error" aria-live="polite"></span>
+            <span class="field__error" aria-live="polite">Escribe tu nombre completo.</span>
           </div>
-          <div class="field">
-            <input type="email" id="correo" name="correo" placeholder=" " autocomplete="email" required>
+          <div class="field" ng-class="{ 'is-invalid': vm.showError(contactForm, contactForm.correo) }">
+            <input type="email" id="correo" name="correo" placeholder=" " autocomplete="email"
+                   ng-model="vm.form.correo" required>
             <label for="correo">Correo electrónico</label>
-            <span class="field__error" aria-live="polite"></span>
+            <span class="field__error" aria-live="polite">Escribe un correo electrónico válido.</span>
           </div>
-          <div class="field field--full">
-            <textarea id="mensaje" name="mensaje" rows="4" placeholder=" " required></textarea>
+          <div class="field field--full" ng-class="{ 'is-invalid': vm.showError(contactForm, contactForm.mensaje) }">
+            <textarea id="mensaje" name="mensaje" rows="4" placeholder=" "
+                      ng-model="vm.form.mensaje" required></textarea>
             <label for="mensaje">Mensaje</label>
-            <span class="field__error" aria-live="polite"></span>
+            <span class="field__error" aria-live="polite">Escribe tu mensaje.</span>
           </div>
-          <button type="submit" class="btn">Enviar mensaje</button>
-          <p class="form__status" id="formStatus" aria-live="polite"></p>
+          <button type="submit" class="btn" ng-disabled="vm.sending">
+            {{ vm.sending ? 'Enviando…' : 'Enviar mensaje' }}
+          </button>
+          <p class="form__status" ng-class="{ 'is-shown': vm.status }" aria-live="polite" ng-cloak>{{ vm.status }}</p>
         </form>
       </div>
     </section>
@@ -186,7 +180,7 @@
     </div>
 
     <div class="container footer__bottom">
-      <span>© <span id="year"></span> OM Diversos SV</span>
+      <span ng-cloak>© {{ vm.year }} OM Diversos SV</span>
       <span>El Salvador</span>
     </div>
   </footer>
