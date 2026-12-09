@@ -552,18 +552,82 @@ a {
 /* ---------- Footer ---------- */
 
 .footer {
-  border-top: 1px solid var(--line);
-  padding-block: 2rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
+  --footer-bg: #081849;               /* azul casi negro */
+  --footer-text: rgba(236, 240, 250, 0.78);
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  font-size: 0.95rem;
 }
 
-.footer .container {
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 1fr 1.8fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.footer__brand img {
+  height: 56px;
+  width: auto;
+}
+
+.footer__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #D6C1A6;                     /* beige de la marca como acento */
+  margin-bottom: 0.75rem;
+}
+
+.footer__col a {
+  color: #FFFFFF;
+  line-height: 1.7;
+  word-break: break-word;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--t-med) var(--ease),
+    border-color var(--t-med) var(--ease);
+}
+
+.footer__col a:hover {
+  color: #D6C1A6;
+  border-bottom-color: rgba(214, 193, 166, 0.5);
+}
+
+.footer__col--wide a {
+  display: inline-block;
+  color: var(--footer-text);
+}
+
+.footer__col strong {
+  font-weight: 400;
+  color: #FFFFFF;
+}
+
+.footer__bottom {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-block: 1.75rem;
+  border-top: 1px solid rgba(236, 240, 250, 0.12);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: rgba(236, 240, 250, 0.6);
+}
+
+@media (max-width: 1000px) {
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Aparición suave al hacer scroll ---------- */
